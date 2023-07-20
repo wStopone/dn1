@@ -1,0 +1,20 @@
+*~
+
+# temporary files which can be created if a process still has a handle open of a deleted file
+.fuse_hidden*
+
+# KDE directory preferences
+.directory
+
+# Linux trash folder which might appear on any partition or disk
+.Trash-*
+
+# .nfs files are created when an open file is removed but is still being accessed
+.nfs*
+ship_project/std_nxz_frame/USER/std_nxz_frame.uvguix.anonymous
+ship_project/std_nxz_frame/USER/JLinkSettings.ini
+ship_project/std_nxz_frame/OBJ/std_nxz_frame.hex
+ship_project/std_nxz_frame/USER/DebugConfig/Template_STM32F103ZE.dbgconf
+ship_project/std_nxz_frame/USER/DebugConfig/std_nxz_frame_STM32F103ZE_1.0.0.dbgconf
+ship_project/std_nxz_frame/USER/DebugConfig/std_nxz_frame_STM32F103ZE.dbgconf
+ship_project/std_nxz_frame/USER/std_nxz_frame.uvguix.15393

@@ -1,0 +1,94 @@
+/* pages/home/home.wxss */
+
+.map {
+  width: 100%;
+  height: 300px;
+}
+
+.btn-area {
+  margin: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #ccc;
+}
+
+button {
+  display: inline-block;
+  margin: 10px 5px;
+}
+
+.container {
+  display: flex;
+  flex-direction: center;
+  align-items: center;
+  justify-content: center;
+  height: 5vh;
+  background-color: #f2f2f2;
+}
+
+.switch {
+  width: 50px;
+  height: 20px;
+}
+
+.battery {
+  width: 60px;
+  height: 20px;
+}
+
+.led {
+  width: 50px;
+  height: 50px;
+  background-color: red;
+}
+
+.circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: red;
+  position: absolute;
+  top: 5%;
+  left: 80%;
+  transform: translate(-50%, -50%);
+}
+
+.on {
+  background-color: green;
+}
+
+.visible {
+  display: '已连接';
+}
+
+.hidden {
+  display: '未连接';
+}
+
+.text {
+  position: absolute;
+  top: 10px;
+  left: 80px;
+  width: 200px; /* 调整为合适的宽度 */
+  height: 20px; /* 调整为合适的高度 */
+  display: flex;
+  align-items: center;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 10px;
+}
+
+.item image {
+  width: 50px;
+  height: 50px;
+}
+
+.item text {
+  margin-top: 10px;
+  font-size: 14px;
+}
