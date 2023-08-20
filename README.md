@@ -21,8 +21,4 @@
 ![输入图片说明](%E5%A4%A7%E6%A1%86%E6%9E%B6.jpg)
 
  **代码架构** 
-![输入图片说明](ship_project/%E7%B3%BB%E7%BB%9F%E4%BB%A3%E7%A0%81%E6%9E%B6%E6%9E%84.jpg)
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+![输入图片说明](%E7%B3%BB%E7%BB%9F%E4%BB%A3%E7%A0%81%E6%9E%B6%E6%9E%84.jpg)
