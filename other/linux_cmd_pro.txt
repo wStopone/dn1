@@ -1,0 +1,493 @@
+﻿1.经常使用
+	cd,ls,pwd,touch,mkdir,chmod
+	cp,mv,rm,
+	cat,more,less,head,tail
+	ln:	建立连接文件
+	wc：[-lwc]统计文件行数、字符数、单词数
+	whatis:命名简单说明
+	whereis：命令的源程序或手册的位置
+	which：可执行程序的路径和它的别名
+        mv file_1.txt /home/pungki/office  移动文件
+
+        分别是让光标移动到整个指令串的最前面 （[ctrl]+a） 或最后面 （[ctrl]+e）
+        分别是从光标处向前删除指令串 （[ctrl]+u） 及向后删除指令串 （[ctrl]+k）
+
+	----别名------
+	alias l='ls -l'
+	unalias l
+	source ~/.bashrc
+	-----变量------
+	export PATH=“$PATH”：/home/bin』或『PATH=${PATH}：/home/bin
+	取消变量的方法为使用 unset ：'unset 变量名例如取消 myname 的设置：
+	unset myname
+
+	declare -i sum=100+200 echo$sum  ->sum=300
+
+	type -a ls
+	type---参看变量类型 keyword 关键字 function 函数 builtin 内部指令
+
+
+2.压缩与解压
+	tar\tar.gz文件解压及压缩
+	tar xvf test.tar
+	tar cvf test.tar /dir1 /dir2 file3	
+	tar xzvf linux.tar.gz
+	tar czvf test.tar.gz /dir1 /dir2 file3
+	.gz/.z/.Z/.tgz格式文件
+	gzip file1 file2
+	gzip -d file1.gz
+	gzip -r /dir
+	gzip -rd /dirxvf
+
+3.系统相关
+	time,date,uanme,lsb_release
+	du:统计文件和目录所占磁盘空间
+	dmesg:显示内核状态信息
+	uptime:显示时间、系统运行时间、用户连接、负载
+	who/w：查看登录的用户
+	whoami\hostname
+	cal\bc：日历、计算器
+	top：查看CPU使用率
+	free：查看内存和交换空间
+	
+4.网络相关
+	ping:检测网络连接
+	ifconfig:配置网络
+	netstat
+
+Linux高级命令
+	1.查找命令
+	find -name hello.c 
+	grep "test"
+	grep "usb" -c -r /drivers/usb
+	cscope -Rk
+
+2.管道
+	ps -A | grep usb
+	cat file | grep hello 
+	cat file | ls > file2
+	cat file | file2
+
+3.重定向
+	> ：输出重定向到一个文件或设备
+	>!：输出重定向到一个文件或设备，强制覆盖原来的文件
+	>>：输出重定向到一个文件或设备，追加原来的文件
+	< ：输入重定向到一个程序	
+
+	fortune-zh
+	sl
+	cmatrix
+
+
+----------------------------------系统启动时用的脚本-----------------------------
+vi ~/.bashrc
+vi /etc/bash.bashrc
+用户管理文件
+vi /etc/passwd
+密码管理文件
+vi /etc/shadow
+用户组信息文件
+vi /etc/group
+
+---------------------------用户/用户组创建和删除------------------------
+useradd -c "xxx" -g group -m /home/xx/
+
+groupadd -g 1111  xxxx
+
+passwd userxxx
+
+usermod
+
+---------------------------------------文件权限修改----------------------------
+chmod +r xxx
+chmod g+r xxx
+chmod a+r xxx
+chmod 777 xxx
+
+-----------------------------------------------软件安装 make------------------------------
+解压
+找到 configure ./configure
+生成Makefile 文件 进行 make 编译
+最后安装 make install
+
+--------------------------------------创建共享文件--------------------------
+安装 samba  apt install samba EULA协议使用 TAB 健同意
+安装 smfbs apt install smbfs/apt install cifs-utils
+创建共享文件 touch /home/c99/share
+修改samba 配置文件  vi /etc/samba/smb.conf
+260    [share]
+261    path = /home/c99/share //设置共享文件夹
+262    browseable = yes
+263    public = yes
+264    writable = yes
+
+1.创建 共享账户 touch/etc/samba/smbpasswd  smbpasswd -a c99
+  之后可直接登录
+
+2.将安全验证的方式设置成用户
+使用 pdbedit -a -u c99 创建用户共享用户和密码
+pdbedit -x -u c99  删除用户共享用户和密码
+pdbedit -L 查看用户列表
+
+[global]
+        security = user//用户登录
+[share]
+        path = /home/share
+        public = no
+        writable = yes
+
+启动samba /etc/init.d/samba restart
+在windos 下登录共享文件夹 \\192.168.88.130
+在linux下使用挂载共享 mount -t cifs -o username=c99,password=123456 //192.168.88.130/share /home/c/share
+在Linux客户端创建一个用于挂载Samba服务共享资源的目录。这个目录可以与服务器上的共享名称同名，以便于日后查找。mount命令中的-t参数用于指定协议类型，-o参数用于指定用户名和密码，最后追加上服务器IP地址、共享名称和本地挂载目录即可。服务器IP地址后面的共享名称指的是配置文件中[database]的值，而不是服务器本地挂载的目录名称。虽然这两个值可能一样，但大家应该认出它们的区别
+
+--------------------------------------运程登录------------------------------
+
+安装 ssh   apt install openssh-server
+启动ssh服务  ssh serverip(IP)   (客户机端)
+运行 ssh 服务 service ssh restart
+在 windos 使用 putty 登录服务端  用户名一次输入准确，不能出现中文
+在 linux端 ssh IP 登录服务器
+vi /etc/ssh/sshd_config 可修改登录配置
+
+--------------------------------------FTP服务器----------------------
+
+安装 apt install vsftpd
+修改配置文件 vi /etc/vsftpd.conf
+下载权限
+ 28 local_enable=YES
+上传权限(可能应为文件权限而无法上传成功)
+ 31 write_enable=YES
+
+56 userlist_deny=NO
+157 userlist_enable=YES 链接使能
+158 userlist_file=/etc/allowed_users 允许链接的用户
+159 seccomp_sandbox=NO
+启动服务器 service vsftpd restart
+在WIN端使用 WINSCP进行文件传输
+LINUX端通过命令传输
+
+----------------------------------------硬盘的分配----------------------------------
+
+etc/  配置文件
+dev/  设备接口文件
+
+硬盘命名规则
+SCSI/SATA/U 盘 在dev/下的文件名 /dev/sd[a-z] a-z 为先后载入顺序
+如 40G的硬盘 /dev/sda  硬盘分区 sda1....4
+在加入一个20G的硬盘 /dev/sdb 硬盘分区 sdb1....4
+当前使用的文件系统为 ext4
+
+挂载硬盘设备
+mount /dev/sda1 /home/sda1_block 由于sda1已经存在，无须格式化，访问sda1_block/ == 根目录/
+lsblk 查看当前的磁盘设备以及各磁盘的分区情况
+长久挂载 vi /etc/fstab
+ /dev/sdb1  /sdb1_block ext4 defaults 0 0
+
+从虚拟机端新增加一个磁盘
+系统下面出现 /dev/sdb 这个块文件
+对该文件进行格式化  fdisk /dev/sdb
+p -----查看当前磁盘信息
+n -----添加新的分区
+t -----改变某个分区的类型
+d -----删除某个分区信息
+w -----保存并退出
+为 20G的硬盘设置一个2G的
+p->n->p->1(第一个分区)->回车->+2G->w
+同步内核 partprobe
+挂载硬盘 mount /dev/sdb1 sdb1_block/
+
+查看当前磁盘使用情况 df -h
+查看文件大小 du -sh /*
+
+添加交换分区
+在20GB硬盘下添加5GB交换分区 SWAP:将硬盘一部分存储空间用到内存上
+fdisk /dev/sdb
+n->p->回车->回车->+5G->t->82->p->w
+同步内核 partprobe
+
+交换区格式化 mkswap /dev/sdb2
+使用 swapon 命令把准备好的 SWAP 硬盘设备正式挂载到系统中
+swapon /dev/sdb2
+
+free -m 可查看交换分区的大小变化
+
+-----------------操作iptables防火墙--------------------------------------
+
+iptables 规则链：
+➢ 在进行路由选择前处理数据包(PREROUTING);
+➢ 处理流入的数据包(INPUT);----常用
+➢ 处理流出的数据包(OUTPUT);
+➢ 处理转发的数据包(FORWARD);
+➢ 在进行路由选择后处理数据包(POSTROUTING)
+
+常用参数
+-P 设置默认策略
+-L 查看规则链
+-I 在规则链的头部加入新规则
+-A 在规则链的头部加入新规则
+-j 设置 ACCEPT/REJECT
+-D 删除某一条规则
+-p 匹配协议,如 TCP、UDP、ICMP
+--dport 匹配目标端口号
+
+任何主机都不可访问 1000～1024端口
+iptables -A INPUT -p tcp --dport 1000:1024 -j REJECT
+
+拒绝192.168.88.131主机访问80端口(http)
+iptables -I INPUT -s 192.168.88.131 -p tcp --dport 80 -j REJECT
+
+任何主机都不可访问 12345端口
+iptables -I INPUT -p tcp --dport 12345 -j REJECT
+
+添加ICMP允许访问规则
+iptables -I INPUT -p icmp -j ACCEPT
+
+允许192.168.88.131主机访问22端口(ssh)
+iptables -I INPUT -s 192.168.88.131 -p tcp --dport 22 -j ACCEPT
+
+
+游览器 192.168.88.130:9090 登录 cockpit
+
+
+-----------------在桥接模式下配置网络链接--------------------------------------
+
+使用 nmcli 创建网络会话
+nmcli connection show  显示当前会话信息
+创建名字为company的静态IP，GW 当前网关
+nmcli connection add con-name company ifname ens33 autoconnect no type ethernet ip4 192.168.88.10/24 gw4 192.168.88.1
+
+创建名字为house 使用DHCP动态配置IP 
+nmcli connection add con-name house type ethernet ifname ens33
+
+链接网络会话(DHCP 需要网线链接)
+nmcli connection up house
+nmcli connection up company
+
+
+无法使用apt
+杀死 apt进程
+rm /var/lib/dpkg/lock-frontend
+rm /var/lib/dpkg/lock
+
+--------------------------------------PS1：（提示字符设置）-------------------------------------------
+
+\d ：可显示出『星期 月 日』的日期格式，如：“Mon Feb 2”
+\H ：完整的主机名称。 举例来说，鸟哥的练习机为『study.centos.vbird』
+\h ：仅取主机名称在第一个小数点之前的名字，如鸟哥主机则为『study』后面省略
+\t ：显示时间，为 24 小时格式的『HH：MM：SS』
+\T ：显示时间，为 12 小时格式的『HH：MM：SS』
+\A ：显示时间，为 24 小时格式的『HH：MM』
+\@ ：显示时间，为 12 小时格式的『am/pm』样式
+\u ：目前用户的账号名称，如『dmtsai』;
+\v ：BASH 的版本信息，如鸟哥的测试主机版本为 4.2.46（1）-release，仅取『4.2』显示
+\w ：完整的工作目录名称，由根目录写起的目录名称。 但家目录会以 ~ 取代;
+\W ：利用 basename 函数取得工作目录名称，所以仅会列出最后一个目录名。
+\# ：下达的第几个指令。
+\$ ：提示字符，如果是 root 时，提示字符为 # ，否则就是 $ 啰~
+
+PS1='[\u@\h \w \A #\#]\$ '
+PS1='[\u@\h \w #\#]\$'
+root下
+PS1='[\u@\h \w #\#]#'
+
+-------------------------------------变量删除于替换----------------------------------------------
+/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin
+
+--------------从左往右删除--------------------
+${variable#/*local/bin:}
+
+${}
+   上面的特殊字體部分是關鍵字！用在這種刪除模式所必須存在的
+
+${variabl}
+   這就是原本的變數名稱，以上面範例二來說，這裡就填寫 path 這個『變數名稱』啦！
+
+${variable#}
+   這是重點！代表『從變數內容的最前面開始向右刪除』，且僅刪除最短的那個
+
+${variable#/*local/bin:}
+   代表要被刪除的部分，由於 # 代表由前面開始刪除，所以這裡便由開始的 / 寫起。
+   需要注意的是，我們還可以透過萬用字元 * 來取代 0 到無窮多個任意字元
+
+   以上面範例二的結果來看， path 這個變數被刪除的內容如下所示：
+/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin
+
+範例三：我想要刪除前面所有的目錄，僅保留最後一個目錄
+
+[dmtsai@study ~]$ echo ${path#/*:}
+
+/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin
+# 由於一個 # 僅刪除掉最短的那個，因此他刪除的情況可以用底下的刪除線來看：
+/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin
+
+[dmtsai@study ~]$ echo ${path##/*:}
+/home/dmtsai/bin
+# 嘿！多加了一個 # 變成 ## 之後，他變成『刪除掉最長的那個資料』！亦即是：
+/home/dmtsai/bin
+
+# ：符合替换文字的'最短的'那一个;
+##：符合取代文字的'最长的'那一个
+
+---------------从右往左删除------------------
+
+範例四：我想要刪除最後面那個目錄，亦即從 : 到 bin 為止的字串
+[dmtsai@study ~]$ echo ${path%:*bin}
+删除/home/dmtsai/.local/bin
+
+
+範例五：那如果我只想要保留第一個目錄呢？
+[dmtsai@study ~]$ echo ${path%%:*bin}
+:*bin=:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin=:.....bin
+/usr/local/bin
+# 同樣的， %% 代表的則是最長的符合字串，所以結果其實是來自如下：
+剩下# /usr/local/bin
+
+-------替换------------------
+将sbin替换成SBIN
+echo ${path/sbin/SBIN}
+
+
+----------------------按键操作-----------------------------
+stty -a
+组合按键	执行结果
+Ctrl + C	终止目前的命令
+Ctrl + D	输入结束（EOF），例如邮件结束的时候;
+Ctrl + M	就是 Enter 啦！
+Ctrl + S	暂停屏幕的输出
+Ctrl + Q	恢复屏幕的输出
+Ctrl + U	在提示字符下，将整行命令删除
+Ctrl + Z	『暂停』目前的命令
+
+
+------------------------------------万用字符与特殊符号---------------------------------------
+
+符号	意义
+*	代表' 0 个到无穷多个'任意字符
+?	代表'一定有一个'任意字符
+[ ]	同样代表'一定有一个在括号内'的字符（非任意字符）。 例如 [abcd] 代表『一定有一个字符， 可能是 a， b， c， d 這四個任何一個』
+[ - ]	若有减号在中括号内时，代表'在编码顺序内的所有字符'。 例如 [0-9] 代表 0 到 9 之间的所有数字，因为数字的语系编码是连续的！
+[^ ]	若中括号内的第一个字符为指数符号 （^） ，那表示『反向选择』，例如 [^abc] 代表 一定有一个字符，只要是非 a， b， c 的其他字符就接受的意思。
+ ll -d /etc/?????    <==由於 ? 一定有一個，所以五個 ? 就對了
+
+
+符号	内容
+#	注解符号：这个最常被使用在 script 当中，视为说明！  
+\	跳脱符号：将'特殊字符或万用字符'还原成一般字符
+|	管线 （pipe）：分隔两个管线命令的界定 
+;	连续指令下达分隔符号：连续性命令的界定 （注意！ 与管道命令并不相同）
+~	用户的家目录
+$	取用变量前置字符：亦即是变量之前需要加的变量取代值
+&	工作控制 （job control）：将指令变成背景下工作
+!	逻辑运算意义上的'非' not 的意思！
+/	目录符号：路径分隔的符号
+>, >>	资料流重导向：输出导向，分别是'取代'与'累加'
+<, <<	数据流重导向：输入导向  
+' '	单引号，不具有变量置换的功能 （$ 变为纯文字）
+" "	具有变量置换的功能！ （$ 可保留相关功能）
+` `	两个' ' '中间为可以先执行的命令，亦可使用 $（ ）
+( )	在中间为子shell的起始与结束
+{ }	在中间为命令区块的组合！
+
+
+---------------------------正规表示法---------------------------------------
+
+----------grep 的高级用法------------
+1.搜索特定的字符串
+
+----------------单个单词-------------------
+grep -n 'the' regular_express.txt
+grep -vn 'the' regular_express.txt   反向选择，没有the的语句
+grep -in 'the' regular_express.txt    不分大小写
+
+--------------利用中括号 [] 来搜寻集合字符--------------
+grep -n 't[ae]st' regular_express.txt   txxst xx为不同
+grep -n '[^g]oo' regular_express.txt  [^xx]为反向选择  [^xx]yy为前面没有xx的语句 反之亦然
+grep -n '[^a-z]oo' regular_express.txt 前面没有小写字母的语句
+grep -n '[0-9]' regular_express.txt 前面没有数字的语句
+
+--------------行首与行尾字符 ^ $---------------
+grep -n '^[a-z]' regular_express.txt  '^[xxx]'为首句为xxx的句子
+ 那个 ^ 符号，在字符集合符号（括号[]）之内与之外是不同的！ 
+在 [] 内代表『反向选择』，在 [] 之外则代表定位在行首的意义！
+
+ grep -n '\.$' regular_express.txt  .在linux中有特殊意义，需要使用转移字符\进行转义
+这里寻找以 .结尾的句子
+在linux中 以'.'结尾 表示为 .$ 在windos中 结尾 .^M$
+grep -n '^$' regular_express.txt 寻找空白行
+
+-----------任意一个字符 . 与重复字符 *-------------------
+. （小数点）：代表'一定有一个任意字符'的意思;
+* （星星号）：代表'重复前一个字符， 0 到无穷多次'的意思，为组合形态
+
+grep -n 'g..d' regular_express.txt    gxxd都符合
+grep -n 'ooo*' regular_express.txt  oo以上都符合
+grep -n 'goo*g' regular_express.txt go...g都符合
+grep -n 'g*g' regular_express.txt   g....都符合
+grep -n 'g.*g' regular_express.txt g....g都符合
+
+
+^word	
+意义：待搜索的字符串（word）在行首！
+范例：搜寻行首为 # 开始的那一行，并列出行号
+grep -n '^#' regular_express.txt
+
+word$	
+意义：待搜索的字符串（word）在行尾！
+示例：将行尾为 ！ 的那一行列印出来，并列出行号
+grep -n '!$' regular_express.txt
+.	
+意义：代表'一定有一个任意字符'的字符！
+示例：搜索的字符串可以是 （eve） （eae） （eee） （eee） （e e）， 但不能仅有 （ ee） ！ 亦即 e 与 e 中间'一定'仅有一个字符，而空白字符也是字符！
+grep -n 'e.e' regular_express.txt
+
+\	
+意义：透过 shell 的跳脱字符，将特殊符号的特殊意义去除！
+示例：搜索含有单引号 ' 的那一行！
+grep -n \' regular_express.txt
+
+*	
+意义：重复零个到无穷多个的前一个RE字符
+范例：找出含有（es） （ess） （esss） 等等的字符串，注意，因为 * 可以是0个，所以es也是符合带搜索字符串。 另外，因为 * 为重复'前一个 RE 字符'的符号， 因此，在 * 之前必须要紧接着一个 RE 字符喔！ 例如任意字符则为 '.*' ！
+grep -n 'ess*' regular_express.txt
+
+
+-------------------------sed的用法----------------------------
+[dmtsai@study ~]$ sed [-nefr] [動作]
+選項與參數：
+-n  ：使用安靜(silent)模式。在一般 sed 的用法中，所有來自 STDIN 的資料一般都會被列出到螢幕上。
+
+動作說明：  [n1[,n2]]function
+n1, n2 ：不見得會存在，一般代表『選擇進行動作的行數』，舉例來說，如果我的動作
+         是需要在 10 到 20 行之間進行的，則『 10,20[動作行為] 』
+
+function 有底下這些咚咚：
+a   ：新增， a 的後面可以接字串，而這些字串會在新的一行出現(目前的下一行)～
+c   ：取代， c 的後面可以接字串，這些字串可以取代 n1,n2 之間的行！
+d   ：刪除，因為是刪除啊，所以 d 後面通常不接任何咚咚；
+s   ：取代，可以直接進行取代的工作哩！通常這個 s 的動作可以搭配正規表示法！
+      例如 1,20s/old/new/g 就是啦！
+p  :打印数据
+-----以行为单位的新增/删除功能----
+
+nl /etc/passwd | sed '2,5d'    删除2-5行
+
+-----以行为单位的取代与显示功能----
+
+nl /etc/passwd | sed '2,5c No 2-5 number' 将2-5行 替换为 No 2-5 number
+nl /etc/passwd | sed -n '5,7p 打印5-7行的数据
+
+-------部分资料的搜索并取代的功能----------
+sed 's/要被取代的字串/新的字串/g'
+
+       inet 192.168.1.100  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet6 fe80::5054:ff:fedf:e174  prefixlen 64  scopeid 0x20<link>
+        ether 52:54:00:df:e1:74  txqueuelen 1000  (Ethernet)
+.....(以下省略).....
+
+/sbin/ifconfig eth0 | grep 'inet ' | sed 's/^.*inet //g' | sed 's/ *netmask.*$//g'
+^.*inet ：语句以...inet开头的语句 替换成‘’=删除
+*netmask.*$  ：netmask........到结尾替换成‘’=删除
+
+ cat /etc/man_db.conf | grep 'MAN'| sed 's/#.*$//g' | sed '/^$/d'
+

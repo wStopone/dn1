@@ -1,0 +1,10 @@
+#!/bin/bash 
+echo -e "\n"
+echo -e "login.sh :参看是否链接"
+echo -e "prom.sh：拉取"
+echo -e "rm_file.sh：删除单个文件"
+echo -e "shell.sh：参看脚本信息"
+echo -e "upload.sh：上传单个文件/目录"
+echo -e "rm_files.sh：删除单个文件"
+echo -e "uploads.sh：上传多个文件"
+echo -e "your_brithday.sh：查看离自己生日还有多少天"

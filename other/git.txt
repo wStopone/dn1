@@ -1,0 +1,162 @@
+git -> github/gitee 建立远程仓库
+
+Workspace：工作区
+Index / Stage：暂存区
+Repository：仓库区（或本地仓库）
+Remote：远程仓库
+
+-----------------------------------------1.下载git软件，打开git bash 命令窗口-----------------------------------------------------
+
+
+
+-----------------------------------------2.注册 账户和邮箱 ----------------------------------------------------------------------
+因为Git是分布式版本控制系统，所以需要填写用户名和邮箱作为一个标识
+git config --global user.name "xxxxx"
+git config --global user.email "qq邮箱"
+
+
+
+-----------------------------------------3.创建本地仓库-------------------------------------
+选择在某个盘 如/c/my/git_repository/testgit
+git init  创建本地仓库
+这时候你当前testgit目录下会多了一个.git的目录，这个目录是Git来跟踪管理版本的，
+没事千万不要手动乱改这个目录里面的文件，否则，会把git仓库给破坏了。
+
+
+
+-----------------------------------------4.将文件提交到暂存区和本地仓库----------------------
+git add test.txt    提交暂存区
+git commit -m "文件更新"  提交本地仓库
+
+-----------删除gitee云端文件/目录-------------------
+
+1.删除暂存区的文件/删除暂存区的目录
+git rm --cache xxxx.txt
+git rm -f  目录
+
+2.提交删除文件后的仓库 git commit -m
+
+3.推送分支到远程 git push origin master
+可能出现问题：error: The following untracked working tree files would be overwritten by checkout
+此报错简单来说就是：你本地git没有跟踪途中画圈的这些文件，但是远程分支跟踪了这些文件。
+那么解决办法是：你需要在本地先把这些文件跟踪即可。
+4.跟踪本地文件
+git add +报错显示的文件
+git stash   把当前的修改的保存到git 栈
+
+
+git ls-files 命令是用来查看暂存区中文件信息
+常用参数
+参数说明（括号里是简写）
+
+git ls-files --cached
+
+--cached(-c)显示暂存区中的文件，git ls-files命令默认的参数
+--deleted(-d)显示删除的文件
+--modified(-m) 显示修改过的文件
+--other(-o)显示没有被git跟踪的文件
+--stage(-s) 显示mode以及文件对应的Blob对象，进而我们可以获取暂存区中对应文件里面的内容。
+
+---------------回退版本库---------------
+git reset --soft 版本库ID   撤销已提交的版本库
+git reset --mixed 版本库ID 撤销已提交的版本库和暂存区
+git reset --hard 版本库ID 撤销所有本地库
+git reset --hard HEAD^回退到上一个版本
+
+git checkout -- b.txt 撤销对文件的修改 删除后回复
+git log 查看之前的版本库
+git status 查看未提交到版本库的文件 红色代表为提交
+
+
+
+
+---------------------------------------------5.创建远程仓库--------------------------------------
+在了解之前，先注册github账号，由于你的本地Git仓库和github仓库之间的传输是通过SSH加密的，
+所以需要一点设置：
+第一步：创建SSH Key。在用户主目录下，看看有没有.ssh目录，如果有，
+再看看这个目录下有没有id_rsa和id_rsa.pub这两个文件，
+如果有的话，直接跳过此如下命令，如果没有的话，打开命令行，输入如下命令：
+
+-------------创建SSH Key----------
+配置全局的name和email，这里是的你github的name和email。
+git config --global user.name "XXX"
+git config --global user.email "XXXX@XXX.com"
+
+ssh-keygen -t rsa -C "XXX@XXX.com"
+cat ~/.ssh/id_rsa
+cat ~/.ssh/id_rsa.pub
+
+有了公钥之后可在github上创建SSH_KEY和在github上创建仓库
+得到仓库地址https://github.com/LDeKang/ship.git
+
+链接地址
+git remote add origin https://github.com/LDeKang/ship.git
+
+把本地库的内容推送到远程，使用 git push命令，实际上是把当前分支master推送到远程。
+
+由于远程库是空的，我们第一次推送master分支时，加上了 –u参数，
+Git不但会把本地的master分支内容推送的远程新的master分支，
+还会把本地的master分支和远程的master分支关联起来，
+在以后的推送或者拉取时就可以简化命令。推送成功后，
+可以立刻在github页面中看到远程库的内容已经和本地一模一样了，
+-----登录：
+有二次登录第一次输入你的github 账户和密码，第二次输入需要现在github创建 token
+本人 账户:LDK 密码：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
+
+-----------git push origin master 推送分支到远程-----
+
+错误1： ! [rejected]        master -> master (fetch first)
+error: failed to push some refs to 'https://github.com/LDeKang/ship.git'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+
+解决：出现错误的主要原因是gitee中的README.md文件不在本地代码目录中
+此时我们要执行git pull --rebase origin master命令将README.md拉到本地，
+
+然后执行git push origin master就可以成功了
+
+
+
+
+----------------------------------------------------6.如何从远程库克隆？--------------------------------
+
+上面我们了解了先有本地库，后有远程库时候，如何关联远程库。
+
+现在我们想，假如远程库有新的内容了，我想克隆到本地来 如何克隆呢？
+git clone https://github.com/LDeKang/vs_code
+
+问题：
+git remote add origin**************
+fatal: remote origin already exists.（报错远程起源已经存在。）
+可通过 git remote -v 查看是否有与远程建立连接
+
+1、先输入 git remote rm origin
+2、再输入 git remote add origin**************
+
+
+
+
+-----------------------------------------------------7.分支创建与合并----------------------------------------
+查看分支：git branch
+
+创建分支：git branch name
+
+切换分支：git checkout name
+
+创建+切换分支：git checkout –b name
+
+合并某分支到当前分支：git merge name
+
+删除分支：git branch –d name
+
+
+Git错误：！[拒绝] master -&gt; master（非快进）
+正如 git 在输出中告诉您的那样，It seems that there is already a rebase-apply directory, and I wonder if you are in the middle of another rebase. If that is the case, please try git rebase (--continue | --abort | --skip)您正处于变基中。您首先必须通过以下方式中止或继续此变基
+
+git rebase --continue 或者
+
+git rebase --abort
+
+然后再次拉
+
+git pull --rebase origin master

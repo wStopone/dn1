@@ -1,0 +1,90 @@
+<!--pages/home/home.wxml-->
+<!--<text>pages/home/home.wxml</text>-->
+
+
+
+
+<view class="container" style="width: -66rpx; height: -34rpx; display: flex; box-sizing: border-box">
+  <switch class="switch" bindchange="automatic" checked="{{switchStatus}}" style="position: relative; left: -119rpx; top: -4rpx; width: 274rpx; height: 64rpx; display: block; box-sizing: border-box">
+    智能航行
+  </switch>
+
+    <view class="circle {{isOn ? 'on' : 'off'}}" bindtap="toggleLED" style="position: absolute; left: 630rpx; top: 63rpx">
+      <text class="{{isOn ? 'visible' : 'hidden'}}">{{statetext}}</text>
+
+    </view>
+    <text style="position: relative; left: 259rpx; top: 17rpx; width: 59rpx; height: 42rpx; display: block; box-sizing: border-box">{{ ship_cpu_temp }}</text>
+    
+
+  <progress style="position: relative; left: 144rpx; top: -16rpx; width: 130rpx; height: 42rpx; display: flex; box-sizing: border-box" class="battery" percent="{{batteryPercent}}" show-info="{{true}}" />
+</view>
+
+
+<map 
+  id="mapId"
+  class="map"
+  scale="1"
+  latitude="{{latitude}}"
+  longitude="{{longitude}}"
+  markers="{{markers}}"
+  polyline="{{polyline}}"
+  bindtap="onMapTap"
+
+  bindmarkertap="onMarkerTap"
+  bindcallouttap="onCalloutTap"
+  bindlabeltap="onLabelTap"
+
+
+  show-compass ="{{true}}"
+  show-scale="{{true}}"
+  enable-rotate = "{{true}}"
+  show-location = "{{true}}"
+></map> 
+
+<view hidden="{{isHidden}}">
+  <text  hidden="{{isHidden}}" style="position: relative; left: 285rpx; top: -64rpx">手动操作中...</text>
+  <button bindtap="zhixing" style="position: relative; left: 9rpx; top: 232rpx">
+    手动监测
+  </button>
+</view>
+
+<view hidden="{{!isHidden}}" class="btn-area service">
+  <button  bindtap="removeallpolyline">
+    删除绘制航线
+  </button>
+  <button bindtap="removeallmarkers">
+    删除所有监测任务
+  </button>
+
+  <button bindtap="zhixing">
+    手动监测
+  </button>
+
+  <button bindtap="xuanzhuan">
+    航行矫正
+  </button>
+
+  <button bindtap="stop">
+    停止
+  </button>
+
+  <button bindtap="daohang">
+    设置路径点
+  </button>
+
+  <button bindtap="start_task">
+    开始任务
+  </button>
+
+  <button bindtap="reboot">
+    远程重启
+  </button>
+
+
+  <view class='item' catch:touchstart="handleTouchStart" catch:touchend="handleTouchEnd">
+        <image src="../../image/voice.png" mode="widthFix"></image>
+        <text>语音识别</text>
+      </view>
+
+</view>
+

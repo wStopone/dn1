@@ -1,0 +1,39 @@
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\bin\Debug\TPL-Sharp.exe.config
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\bin\Debug\TPL-Sharp.exe
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\bin\Debug\TPL-Sharp.pdb
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\obj\Debug\ResolveAssemblyReference.cache
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\obj\Debug\TPL_Sharp.main.resources
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\obj\Debug\TPL_Sharp.Properties.Resources.resources
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\obj\Debug\TPY-Sharp.csproj.GenerateResource.Cache
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\obj\Debug\TPL-Sharp.exe
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPY-Sharp\obj\Debug\TPL-Sharp.pdb
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\bin\Debug\TPL-Sharp.exe.config
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\bin\Debug\TPL-Sharp.exe
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\bin\Debug\TPL-Sharp.pdb
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\obj\Debug\ResolveAssemblyReference.cache
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\obj\Debug\TPL_Sharp.main.resources
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\obj\Debug\TPL_Sharp.Properties.Resources.resources
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\obj\Debug\TPY-Sharp.csproj.GenerateResource.Cache
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\obj\Debug\TPL-Sharp.exe
+E:\创思网络技术有限责任公司\TPY\socket\socket\TPY-Sharp\obj\Debug\TPL-Sharp.pdb
+F:\softproject\DTUsocket\TPY-Sharp\bin\Debug\TPL-Sharp.exe.config
+F:\softproject\DTUsocket\TPY-Sharp\obj\Debug\TPL-Sharp.exe
+F:\softproject\DTUsocket\TPY-Sharp\obj\Debug\TPL-Sharp.pdb
+F:\softproject\DTUsocket\TPY-Sharp\bin\Debug\TPL-Sharp.exe
+F:\softproject\DTUsocket\TPY-Sharp\bin\Debug\TPL-Sharp.pdb
+F:\softproject\DTUsocket\TPY-Sharp\obj\Debug\ResolveAssemblyReference.cache
+F:\softproject\DTUsocket\TPY-Sharp\obj\Debug\TPL_Sharp.main.resources
+F:\softproject\DTUsocket\TPY-Sharp\obj\Debug\TPL_Sharp.Properties.Resources.resources
+F:\softproject\DTUsocket\TPY-Sharp\obj\Debug\TPY-Sharp.csproj.GenerateResource.Cache
+E:\创思通信产品打造\上位机软件\TPY-Sharp\bin\Debug\TPL-Sharp.exe.config
+E:\创思通信产品打造\上位机软件\TPY-Sharp\obj\Debug\TPL-Sharp.exe
+E:\创思通信产品打造\上位机软件\TPY-Sharp\obj\Debug\TPL-Sharp.pdb
+E:\创思通信产品打造\上位机软件\TPY-Sharp\bin\Debug\TPL-Sharp.exe
+E:\创思通信产品打造\上位机软件\TPY-Sharp\bin\Debug\TPL-Sharp.pdb
+E:\创思通信产品打造\上位机软件\TPY-Sharp\obj\Debug\ResolveAssemblyReference.cache
+E:\创思通信产品打造\上位机软件\TPY-Sharp\obj\Debug\TPL_Sharp.main.resources
+E:\创思通信产品打造\上位机软件\TPY-Sharp\obj\Debug\TPL_Sharp.Properties.Resources.resources
+E:\创思通信产品打造\上位机软件\TPY-Sharp\obj\Debug\TPY-Sharp.csproj.GenerateResource.Cache
+E:\c\STM32 SIM800A开发资料\服务器代码及其开发工具\服务器代码\TPY-Sharp\bin\Debug\TPL-Sharp.exe.config
+E:\c\STM32 SIM800A开发资料\服务器代码及其开发工具\服务器代码\TPY-Sharp\obj\Debug\TPL-Sharp.exe
+E:\c\STM32 SIM800A开发资料\服务器代码及其开发工具\服务器代码\TPY-Sharp\obj\Debug\TPL-Sharp.pdb

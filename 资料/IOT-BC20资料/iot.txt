@@ -1,0 +1,224 @@
+
+绿色->Rx
+Jesse6838362
+上A 下RUN
+
+AT+CPIN?
+AT+CEREG?
+AT+CSQ
+AT+CIMI
+AT+CGPADDR=1
+AT+CGATT?
+AT+QICLOSE=0
+商家服务器
+AT+QIOPEN=1,0,"TCP","101.200.212.234",1010,1234,0
+
+发送
+AT+QISEND=0,5,ds546 发送等长的字符串数据
+AT+QISENDEX=0,2,0110 发送等字节的16进制数据
+
+接收
+AT+QIRD=0,100  0为通道ID
+
+自己的
+AT+QIOPEN=1,0,"TCP","112.124.16.188",1010,1234,0
+
+GPS
+AT+QGNSSC=1
+AT+QGNSSC?
+AT+QGNSSRD?
+AT+QGNSSDB=1
+AT+QGNSSRD="NMEA/RMC"
+
+mqtt连接阿里云
+
+1.启动BC20
+AT+CPIN?
+AT+CEREG?
+AT+CSQ
+AT+CIMI
+AT+CGPADDR=1
+AT+CGATT?
+
+-----------------------------------------------------MQTT连接阿里云--------------------------------------------
+1.连接MQTT
+
+tcpconnectID:套接字编号0-5
+
+设置MQTT报文的标志位
+设置遗嘱WILL
+AT+QMTCFG=“WILL”,<tcpconnectID>[,<will_fg>[,<will_qos>,<will_retain>,“<will_topic>”,“<will_msg>”]]
+
+设置超时时间
+AT+QMTCFG=“TIMEOUT”,<tcpconnectID>[,<pkt_timeout>[,<retry_times>][,<timeout_notice>]]
+
+设置会话
+AT+QMTCFG=“SESSION”,<tcpconnectID>[,<clean_session>]
+
+设置保活时间
+AT+QMTCFG=“KEEPALIVE”,<tcpconnectID>[,<keep-alive time>]
+
+配置设备信息
+product_key：iceovbbd7Lp
+device_name：BC20_msg
+device_secret:3f59de7b87cc863988cf526af7dc76e9
+
+AT+QMTCFG=“ALIAUTH”,<tcpconnectID>[,“<product_key>”,“<device_name>”,“<device_secret>”]
+
+AT+QMTCFG=“ALIAUTH”,0,“iceovbbd7Lp”,“BC20_msg”,“3f59de7b87cc863988cf526af7dc76e9”
+
+连接阿里云 TCP
+tcpconnectID:套接字编号0-5
+name：https://iot.console.aliyun.com
+port:1883
+
+AT+QMTOPEN=<tcpconnectID>,“<host_name>”,<port>
+
+AT+QMTOPEN=0,“https://iot.console.aliyun.com”,1883
+
+-----------------------------MOTT连接-------------------------
+
+tcpconnectID:套接字编号0-5
+clientID：BC20_msg
+username:无
+password：无
+
+AT+QMTCONN=<tcpconnectID>,“<clientID>”[,“<username>”[,“<password>”]]
+
+AT+QMTCONN=0,“BC20_msg”
+
+订阅
+AT+QMTSUB=<tcpconnectID>,<msgID>,“<topic1>”,<qos1>[,“<topic2>”,<qos2>…]
+AT+QMTSUB=0,1,“/iceovbbd7Lp/BC20_msg/user/get”,0
+
+msgID：1
+topic1：“/iceovbbd7Lp/BC20_msg/user/get”
+qos1：1
+
+发布：
+AT+QMTPUB=<tcpconnectID>,<msgID>,<qos>,<retain>,“<topic>”,“<msg>”
+
+AT+QMTPUB=0,1,1,0,“/sys/iceovbbd7Lp/BC20_msg/thing/event/property/post”,“{GeoLocation:{"CoordinateSystem":2,"Latitude":24.44446,"Longitude":118.063519,"Altitude":144},"BatteryLevel":54,"WaterLeachState":1,"pH":10,"temperature":20}”
+
+AT+QMTPUB=0,1,1,0,“/sys/iceovbbd7Lp/BC20_msg/thing/service/property/set”,"{"id":"123","version":"1.0","params":{"GeoLocation":{ "value":{"CoordinateSystem":2,"Latitude":24.44446,"Longitude":118.063519,"Altitude":144}},"pH":{"value":5},"temperature":{"value":30}},"method":"thing.event.property.post"}";	 
+
+AT+QMTPUB=0,1,1,0,“/sys/iceovbbd7Lp/BC20_msg/thing/event/property/post”,{"id":"123","version":"1.0","params":{"GeoLocation":{ "value":{"CoordinateSystem":2,"Latitude":24.44446,"Longitude":118.063519,"Altitude":144}},"pH":{"value":5},"temperature":{"value":30}},"method":"thing.event.property.post"};	 
+
+AT+QMTPUB=0,1,1,0,“/sys/iceovbbd7Lp/BC20_msg/thing/event/property/post”,{"params":{GeoLocation:{"CoordinateSystem":3,"Latitude":24.44446,"Longitude":118.063519,"Altitude":144},"BatteryLevel":54,"WaterLeachState":1,"pH":10,"temperature":20}}
+
+msgID：1
+qos：1
+retain：0
+topic：“/sys/iceovbbd7Lp/BC20_msg/thing/event/property/post”
+msg：{"params":{GeoLocation:{"CoordinateSystem":3,"Latitude":24.44446,"Longitude":118.063519,"Altitude":144},"BatteryLevel":54,"WaterLeachState":1,"pH":10,"temperature":20}}
+
+------------------------------------------GPS坐标转换计算----------------------------------------
+GPS模块原始数据格式为GPRMC格式 
+2438.1875 11805.0124 GPRMC
+
+1.
+GPRMC转WGS-84 国际坐标
+//GPS->2604.22321 = 26度04分13.3926秒 (0.22321*60秒) = 26.070386833度 (26+04/60 + 13.3926/3600)
+double gpslng=11805.0172;
+double gpslat=2438.1907;
+double resultlng = (int)(gpslng/100) + (gpslng/100.0 - (int)(gpslng/100)) *100.0 / 60.0;
+double resultlat = (int)(gpslat/100) + (gpslat/100.0 - (int)(gpslat/100)) *100.0 / 60.0;
+
+2.
+WGS-84转CJ02 第一次加密 适用于高德谷歌地图
+double ee = 0.00669342162296594323;//克拉索索夫斯基椭球系数
+double aa = 6378245.0;//地球椭圆半径
+
+
+ /*
+"""
+  * 判断是否在国内，不在国内则不做偏移
+  * @param lng
+  * @param lat
+  * @returns {boolean}
+"""
+ */
+
+int out_of_china(double lng, double lat)
+{
+    // 纬度3.86~53.55,经度73.66~135.05
+    if ((73.66 < lng < 135.05) && (3.86 < lat < 53.55))
+    {
+        return 0;
+    }
+        return 1;
+}
+
+
+ /*
+  * 经纬度偏移转换
+ */
+
+//sqrt( fabs(lng)) 可能为abs,这里是fabs
+double transform_lat(double lng, double lat)
+{
+
+    double ret;
+    ret = -100.0 + 2.0 * lng + 3.0 * lat + 0.2 * lat * lat + 0.1 * lng * lat + 0.2 *  sqrt( fabs(lng));
+    ret += (20.0 *  sin(6.0 * lng * pi) + 20.0 *  sin(2.0 * lng *   pi)) * 2.0 / 3.0;
+    ret += (20.0 *  sin(lat *   pi) + 40.0 *  sin(lat / 3.0 *   pi)) * 2.0 / 3.0;
+    ret += (160.0 *  sin(lat / 12.0 *   pi) + 320 *  sin(lat *   pi / 30.0)) * 2.0 / 3.0;
+
+    return ret;    
+}
+
+double transform_lng(double lng, double lat)
+{
+    double ret;
+    ret = 300.0 + lng + 2.0 * lat + 0.1 * lng * lng + 0.1 * lng * lat + 0.1 *  sqrt( fabs(lng));
+    ret += (20.0 *  sin(6.0 * lng *   pi) + 20.0 *  sin(2.0 * lng *   pi)) * 2.0 / 3.0;
+    ret += (20.0 *  sin(lng *   pi) + 40.0 *  sin(lng / 3.0 *   pi)) * 2.0 / 3.0;
+    ret += (150.0 *  sin(lng / 12.0 *   pi) + 300.0 *  sin(lng / 30.0 *   pi)) * 2.0 / 3.0;
+    return ret;
+
+}
+
+
+double wgs84_to_gcj02(double *lng, double *lat)
+{
+    if (out_of_china(*lng, *lat))
+    {
+        return 0;
+    }
+    else
+    {
+        double dlat = transform_lat(*lng - 105.0, *lat - 35.0);
+        double dlng = transform_lng(*lng - 105.0, *lat - 35.0);
+        double radlat = *lat / 180.0 *  pi;
+        double magic =  sin(radlat);
+        magic = 1 - ee * magic * magic;
+        double sqrtmagic =  sqrt(magic);
+        dlat = (dlat * 180.0) / ((aa * (1 - ee)) / (magic * sqrtmagic) *  pi);
+        dlng = (dlng * 180.0) / (aa / sqrtmagic *  cos(radlat) *  pi);
+        *lat = *lat + dlat;
+        *lng = *lng + dlng;
+
+    }
+ 
+        return 1;   
+}
+
+CJ02转百度地图 第二次加密  
+double bd09togcj02(double *bd_lon, double *bd_lat)
+{
+    double x = *bd_lon - 0.0065;
+    double y = *bd_lat - 0.006;
+    double z =  sqrt(x * x + y * y) - 0.00002 *  sin(y *   pi);
+    double theta =  atan2(y, x) - 0.000003 *  cos(x *   pi);
+    *bd_lon = z *  cos(theta);
+    *bd_lat = z *  sin(theta);
+
+}
+
+
+
+
+
+
+
+

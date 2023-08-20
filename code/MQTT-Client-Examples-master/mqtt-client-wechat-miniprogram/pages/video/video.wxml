@@ -1,0 +1,12 @@
+<!--pages/video/video.wxml-->
+
+
+<view class="fullscreen-image-container" hidden="{{!fullscreen}}">
+<!-- <button class="close-button" bindtap="closeFullscreen">关闭</button> -->
+<view class="label">图传地址（域名）：</view>
+  <input style="width: 750rpx; height: 37rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx" bindinput="setimageUrl" value="{{ imageUrl }}" />
+  <button type="primary" bindtap="shuaxin" >刷新</button>
+
+  <image class="fullscreen-image" src="{{imageUrl}}"mode="aspectFit"  style="position: relative; left: 85rpx; top: 250rpx"></image>
+
+</view>

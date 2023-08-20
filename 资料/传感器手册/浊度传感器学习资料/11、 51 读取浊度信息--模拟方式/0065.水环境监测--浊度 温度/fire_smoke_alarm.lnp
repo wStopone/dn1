@@ -1,0 +1,6 @@
+"STARTUP.obj",
+"main.obj",
+"DS18B20.obj",
+"LCD1602.obj" 
+TO "fire_smoke_alarm" 
+RAMSIZE(256) 

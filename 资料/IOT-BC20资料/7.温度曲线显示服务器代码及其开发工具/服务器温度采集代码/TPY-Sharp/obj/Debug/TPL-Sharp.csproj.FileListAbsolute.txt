@@ -1,0 +1,12 @@
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\obj\Debug\ResolveAssemblyReference.cache
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\obj\Debug\TPL_Sharp.main.resources
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\obj\Debug\TPL_Sharp.Properties.Resources.resources
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\obj\Debug\TPL-Sharp.csproj.GenerateResource.Cache
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\bin\Debug\TPL-Sharp.exe.config
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\bin\Debug\TPL-Sharp.exe
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\bin\Debug\TPL-Sharp.pdb
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\obj\Debug\TPL-Sharp.exe
+E:\创思网络技术有限责任公司\typ\TPL-Sharp\TPL-Sharp\obj\Debug\TPL-Sharp.pdb
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPL-Sharp\bin\Debug\TPL-Sharp.exe.config
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPL-Sharp\obj\Debug\TPL-Sharp.exe
+E:\创思网络技术有限责任公司\TPY\TPY-Sharp\TPL-Sharp\obj\Debug\TPL-Sharp.pdb
